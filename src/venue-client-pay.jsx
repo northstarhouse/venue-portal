@@ -310,7 +310,7 @@ function WalkThrough({ api, code, name, booked, onBooked }) {
 // shows the details and asks the couple to confirm the charge before anything changes on their invoice.
 function Rehearsal({ api, code, name, rehearsal, onAdded }) {
   const [details, setDetails] = React.useState(null), [agree, setAgree] = React.useState(false), [busy, setBusy] = React.useState(''), [err, setErr] = React.useState('');
-  if (rehearsal.status === 'confirmed') return <div className="cp-ok" role="status">Your rehearsal is booked for {rehearsal.date_label}{rehearsal.duration ? ' (' + rehearsal.duration + ')' : ''}. It has been added to your payments.</div>;
+  if (rehearsal.status === 'confirmed') return <div className="cp-ok" role="status">Your rehearsal is booked for {rehearsal.date_label}{rehearsal.time_label ? ', ' + rehearsal.time_label : ''}{rehearsal.duration ? ' (' + rehearsal.duration + ')' : ''}. It has been added to your payments.</div>;
   async function check() {
     setBusy('check'); setErr('');
     try { const r = await api('rehearsal_check', { code, name }); setDetails(r.rehearsal); }
